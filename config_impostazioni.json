@@ -1,0 +1,9 @@
+{
+    "bnb_name": "GESTIONALE B&B",
+    "bnb_email": "info@gestionalebnb.it",
+    "bnb_phone": "+39 06 1234567",
+    "bnb_address": "Via dei Fiori 12, Roma",
+    "checkin_time": "14:00",
+    "checkout_time": "10:00",
+    "tassa_soggiorno": 2
+}

@@ -1,0 +1,8 @@
+# File temporanei di sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Cartelle degli IDE/Editor di codice
+.vscode/
+.idea/

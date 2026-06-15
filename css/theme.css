@@ -1,0 +1,572 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+/* ===========================
+   VARIABILI GLOBALI (TEMA CHIARO PREMIUM)
+=========================== */
+:root {
+  --bg-main: #f8fafc;        /* Sfondo principale (grigio-azzurro chiarissimo) */
+  --bg-card: #ffffff;        /* Sfondo delle schede e dei pannelli (bianco) */
+  --bg-card-soft: #f1f5f9;   /* Sfondo secondario per hover/righe pari */
+  --border-soft: #e2e8f0;    /* Colore dei bordi sottili */
+  --text-main: #0f172a;      /* Testo principale (antracite scuro, leggibilissimo) */
+  --text-soft: #64748b;      /* Testo secondario (grigio ardesia) */
+  --accent-primary: #e11d48; /* Colore primario attivo (Corallo/Rosa caldo stile BnB) */
+  --accent-primary-hover: #be123c;
+  --accent-soft: #fff1f2;    /* Rosa chiarissimo per evidenziare elementi attivi */
+  
+  --success: #10b981;        /* Verde smeraldo per conferme/successo */
+  --danger: #ef4444;         /* Rosso per eliminazioni */
+  --warning: #f59e0b;        /* Giallo per avvisi */
+  
+  --font-main: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(15, 23, 42, 0.05), 0 4px 6px -4px rgba(15, 23, 42, 0.05);
+}
+
+/* ===========================
+   GLOBAL RESET
+=========================== */
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+  font-family: var(--font-main);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===========================
+   NAVBAR SUPERIORE
+=========================== */
+.top-navbar {
+  height: 70px;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-left, .nav-right {
+  display: flex;
+  align-items: center;
+}
+
+.nav-center {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.brand-title {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--text-main);
+}
+
+.text-accent-primary {
+  color: var(--accent-primary);
+}
+
+.text-soft {
+  color: var(--text-soft);
+}
+
+.text-main {
+  color: var(--text-main);
+}
+
+/* HAMBURGER */
+.hamburger {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--text-main);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+  line-height: 1;
+}
+
+.hamburger:hover {
+  background-color: var(--bg-card-soft);
+  color: var(--accent-primary);
+}
+
+/* ADMIN DROPDOWN */
+.admin-dropdown {
+  position: relative;
+}
+
+.admin-btn {
+  background: var(--bg-card-soft);
+  border: 1px solid var(--border-soft);
+  font-size: 18px;
+  cursor: pointer;
+  color: var(--text-main);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.admin-btn:hover {
+  border-color: var(--accent-primary);
+  color: var(--accent-primary);
+  background-color: var(--accent-soft);
+}
+
+.admin-menu {
+  position: absolute;
+  right: 0;
+  top: 50px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  display: none;
+  flex-direction: column;
+  min-width: 180px;
+  z-index: 1001;
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  padding: 6px;
+}
+
+.admin-menu.show {
+  display: flex;
+}
+
+.admin-menu a {
+  padding: 10px 16px;
+  color: var(--text-main);
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.admin-menu a:hover {
+  background: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* ===========================
+   SIDEBAR
+=========================== */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 280px;
+  height: 100%;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-soft);
+  padding: 24px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1010;
+  box-shadow: var(--shadow-lg);
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  border-bottom: 1px solid var(--border-soft);
+  padding-bottom: 16px;
+}
+
+.sidebar-header h4 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.btn-close-sidebar {
+  background: none;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+  color: var(--text-soft);
+  border-radius: 8px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.btn-close-sidebar:hover {
+  background-color: var(--bg-card-soft);
+  color: var(--text-main);
+}
+
+.sidebar-menu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar-menu li {
+  margin-bottom: 8px;
+}
+
+.sidebar-menu a {
+  text-decoration: none;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 600;
+  display: block;
+  padding: 12px 16px;
+  border-radius: 10px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-menu a:hover {
+  background-color: var(--bg-card-soft);
+  color: var(--text-main);
+}
+
+.sidebar-menu a.active {
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+/* LOGOUT NELLA SIDEBAR */
+.logout-item {
+  margin-top: 32px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 16px;
+}
+
+.logout-item a {
+  color: var(--danger);
+}
+
+.logout-item a:hover {
+  background-color: #fef2f2;
+  color: var(--danger);
+}
+
+.logout-icon {
+  margin-left: 8px;
+  font-size: 1.1rem;
+}
+
+/* OVERLAY */
+#sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.3); /* Overlay con colore scuro trasparente elegante */
+  backdrop-filter: blur(2px);       /* Effetto sfocato premium */
+  display: none;
+  z-index: 1005;
+}
+
+#sidebar-overlay.show {
+  display: block;
+}
+
+/* RESPONSIVE MOBILE SIDEBAR */
+@media (max-width: 768px) {
+  .sidebar {
+    left: -280px;
+    right: auto;
+    width: 280px;
+  }
+  .sidebar.open {
+    left: 0;
+  }
+}
+
+/* ===========================
+   CONTENUTO PRINCIPALE
+=========================== */
+.main-content {
+  margin-top: 90px; /* Margine per la navbar superiore da 70px */
+  padding: 24px;
+}
+
+/* ===========================
+   CARDS E STRUTTURE (STILE PREMIUM)
+=========================== */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+}
+
+.card-interactive {
+  cursor: pointer;
+}
+
+.card-interactive:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.1);
+}
+
+.card-header {
+  background: #fafafb;
+  border-bottom: 1px solid var(--border-soft);
+  color: var(--text-main);
+  font-weight: 700;
+  padding: 16px 24px;
+  font-size: 1.05rem;
+}
+
+.card-body {
+  padding: 24px;
+}
+
+/* ===========================
+   CAMPI DI INPUT (FORM)
+=========================== */
+.form-control,
+.form-select {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+.form-select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%2364748b' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+  padding-right: 40px;
+}
+
+.form-control:focus,
+.form-select:focus {
+  background-color: #ffffff;
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.1);
+  color: var(--text-main);
+}
+
+.form-label {
+  font-weight: 600;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  margin-bottom: 6px;
+}
+
+/* ===========================
+   PULSANTI (BUTTONS)
+=========================== */
+.btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-filters { 
+  background: var(--text-main); 
+  color: white; 
+  border: none; 
+}
+.btn-filters:hover {
+  background: #1e293b;
+  color: white;
+}
+
+.btn-insert { 
+  background: var(--accent-primary); 
+  color: white; 
+  border: none; 
+}
+.btn-insert:hover {
+  background: var(--accent-primary-hover);
+  color: white;
+}
+
+.btn-edit { 
+  background: var(--bg-card-soft); 
+  color: var(--text-main); 
+  border: 1px solid var(--border-soft);
+}
+.btn-edit:hover {
+  background: #e2e8f0;
+  color: var(--text-main);
+}
+
+.btn-delete { 
+  background: #fef2f2; 
+  color: var(--danger); 
+  border: 1px solid #fee2e2;
+}
+.btn-delete:hover {
+  background: #fee2e2;
+}
+
+/* ===========================
+   TABELLE (TABLES)
+=========================== */
+.table {
+  color: var(--text-main);
+  font-size: 0.9rem;
+  margin-bottom: 0;
+}
+
+.table thead th {
+  background: #fafafb;
+  color: var(--text-soft);
+  border-bottom: 2px solid var(--border-soft);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 14px 16px;
+}
+
+.table tbody td {
+  padding: 16px;
+  border-bottom: 1px solid var(--border-soft);
+}
+
+.table tbody tr:nth-child(even) {
+  background: #fafbfc;
+}
+
+.table tbody tr:hover {
+  background: #f1f5f9;
+  transition: background-color 0.2s ease;
+}
+
+.text-truncate-custom {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* STICKY ACTIONS PER LA TABELLA */
+td.actions,
+th.actions {
+  background: var(--bg-card);
+  position: sticky;
+  right: 0;
+  z-index: 5;
+  box-shadow: -4px 0 6px rgba(0, 0, 0, 0.02);
+}
+
+/* GRIGLIA PULSANTI INTESTAZIONE */
+.header-btn-grid {
+  width: 100%;
+  max-width: 480px;
+}
+
+.header-btn-grid .btn {
+  white-space: nowrap !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: 42px !important;
+  padding: 0 16px !important;
+  font-size: 0.85rem !important;
+  border-radius: 10px !important;
+}
+
+/* TABELLA COMPATTA PERSONALIZZATA */
+.table-compact-custom {
+  font-size: 0.82rem !important;
+}
+
+.table-compact-custom thead th {
+  padding: 10px 8px !important;
+  font-size: 0.72rem !important;
+}
+
+.table-compact-custom tbody td {
+  padding: 10px 8px !important;
+}
+
+.table-compact-custom .text-truncate-custom {
+  max-width: 120px !important;
+}
+
+/* ===========================
+   STILE ROOM CARD (CATALOGO)
+=========================== */
+.room-card {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.room-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 30px -10px rgba(15, 23, 42, 0.15) !important;
+}
+
+.room-card:hover .room-img {
+  transform: scale(1.06);
+}
+
+.room-img-container {
+  background-color: #f1f5f9;
+}
+
+.service-badge {
+  background-color: var(--bg-card-soft);
+  color: #475569;
+  font-size: 0.65rem;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border-soft);
+  display: inline-block;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+
+.btn-action-square {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 0.95rem;
+}
